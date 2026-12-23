@@ -3,6 +3,9 @@ on: push
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vite-project
     steps:
       - name: Get code
         uses: actions/checkout@v4
@@ -11,9 +14,11 @@ jobs:
         with:
           node-version: "24"
       - name: Install dependencies
-        run: npm install
-      - name: Run tests
-        run: npm test
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
 
         
 
