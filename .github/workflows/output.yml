@@ -1,0 +1,11 @@
+name: OutPut Information
+on: workflow_dispatch
+jobs:
+    info:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print information
+              run: |
+                echo "Hello, ${{ github.event.inputs.name }}!"
+                echo "${{ github.event.inputs.greeting }}"
+
